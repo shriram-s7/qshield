@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QShield • Quantum error correction lab</title><link rel="stylesheet" href="style.css"><script defer src="lab.js"></script></head>
+<body>
+<header><div class="bar">
+<strong><svg width="34" height="38" viewBox="0 0 34 38" fill="none"><path d="M17 2L32 8V18Q31 29 17 36Q3 29 2 18V8Z" fill="#1563ed"/><path d="M9 13L17 17L25 13M9 19L17 23L25 19" stroke="white" stroke-width="3"/></svg>QShield</strong>
+<nav><a href="#lab">Simulator</a><a href="#benchmark">Benchmarks</a><a href="#guide">Field guide</a></nav>
+<a class="source" href="https://github.com/shriram-s7/qshield" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main>
+<section id="lab">
+<div class="head"><div><h1>Quantum error correction</h1><p>Introduce a fault, find it with two parity checks, then repair the logical qubit.</p></div><button id="reset">↻ &nbsp; Reset lab</button></div>
+<div class="layout">
+<article class="display"><div class="top"><span><i></i> <b id="status">Encoded</b></span><span id="basis"></span></div>
+<div id="scene"></div>
+<div class="caption" aria-live="polite"><h2 id="headline"></h2><div id="explain"></div></div>
+<div id="timeline"></div></article>
+<article class="controls"><h2>Experiment setup</h2>
+<h3>Error type</h3><div class="options" id="mode"></div>
+<h3>Input state</h3><div class="options" id="input"></div>
+<h3>Target qubits</h3><div class="options" id="targets"></div>
+<p id="hint"></p>
+<button id="action" class="primary">Inject error →</button>
+</article></div>
+<div class="metrics" id="metrics"></div>
+<details><summary>Explore the quantum circuit</summary><div class="scroll" id="circuit"></div><p id="circuitNote"></p></details>
+</section>
+<section id="benchmark" hidden>
+<div class="head"><div><h1>Noise benchmarks</h1><p>When does protecting a qubit actually help?</p></div><button id="export">↓ &nbsp; Download CSV</button></div>
+<article class="panel"><div class="row"><div id="benchMode" class="options"></div><small>Qiskit Aer &nbsp; / &nbsp; 8,192 shots per point</small></div>
+<div class="row"><label for="noise">Error probability per qubit</label><strong id="rate"></strong></div>
+<input type="range" min="0" max="100" step="5" value="10" id="noise">
+<div class="metrics" id="stats"></div>
+<div id="plot"></div><div class="legend">● Protected &nbsp; <span>● Unprotected</span> &nbsp; · &nbsp; Lines show theory. Dots show simulated errors.</div>
+<p id="finding"></p></article>
+<details><summary>How were the results measured?</summary><p>Python runs a single independent X or Z noise channel on each data qubit. The X test starts at |0⟩ and the Z test at |+⟩. All other operations are ideal. With the same random seed (731), both matched tests produced identical counts. Each point reports incorrect outputs divided by 8,192. Small deviations from theory are expected.</p></details></section>
+<section id="guide" hidden><h1>Field guide</h1>
+<article class="panel guide"><h2>Try a single fault</h2><p>Open the simulator, reset the lab and press Inject error. The middle qubit changes. Check parity to compare its neighbors. Both checks return 1, so the decoder chooses Q1. Apply correction and compare the recovered state with the input.</p>
+<h2>Read a syndrome</h2><p>A helper qubit reports 1 when a pair differs, 0 when it agrees. Reading both helpers gives a syndrome. This comparison avoids directly measuring the data qubits.</p>
+<p><b>00</b> &nbsp; No disagreement &nbsp; · &nbsp; <b>10</b> &nbsp; Q0 &nbsp; · &nbsp; <b>11</b> &nbsp; Q1 &nbsp; · &nbsp; <b>01</b> &nbsp; Q2</p>
+<h2>Try to fool the decoder</h2><p>Select Q0 and Q1 together. Both flip, so only the second pair disagrees. The resulting 01 looks exactly like a fault on Q2. Correcting Q2 leaves all three values wrong. Three simultaneous flips can even pass both checks.</p>
+<h2>Change the basis</h2><p>X exchanges |0⟩ and |1⟩. Z exchanges |+⟩ and |−⟩. Hadamard gates rotate the phase code into the bit basis for checking and recovery. The display shows the equivalent values in the selected basis. These two codes protect against different faults.</p>
+<h2>What makes this quantum?</h2><p>Two controlled X gates encode α|0⟩ + β|1⟩ as α|000⟩ + β|111⟩. Information is shared across a register. The circuit does not make independent copies of an unknown state. This demo uses basis inputs so you can follow individual values. Its success rates measure output correctness for those inputs.</p>
+<h2>Why does protection fail?</h2><p>For independent errors of probability p, there are three ways to flip exactly two qubits and one way to flip all three. Their total probability is 3p²(1 − p) + p³. Compare that to p on the benchmarks tab. This model assumes perfect gates and readout.</p>
+<a href="#lab">Open simulator →</a></article></section>
+<footer>QShield &nbsp; / &nbsp; Three-qubit repetition codes <span>Precomputed Qiskit Aer simulations</span></footer>
+</main></body></html>
