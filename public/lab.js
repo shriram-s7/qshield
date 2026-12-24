@@ -15,6 +15,19 @@ function setup(){
  draw()
 }
 $('reset').onclick=()=>{mode='X';one=0;mask=2;setup()}
+function jumpTo(panel, focusTarget){
+ focusTarget.focus({preventScroll:true})
+ panel.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+$('viewCircuit').onclick=()=>{
+ $('diagram').open=true
+ jumpTo($('diagram'),$('diagram').querySelector('summary'))
+}
+$('backToLab').onclick=()=>jumpTo($('lab'),$('viewCircuit'))
+new ResizeObserver(()=>{
+ const diagram=$('circuit')
+ $('panHint').hidden=diagram.scrollWidth<=diagram.clientWidth
+}).observe($('circuit'))
 $('action').onclick=()=>{
  stage=(stage+1)%4
  draw()

@@ -7,7 +7,12 @@
 <a class="source" href="https://github.com/shriram-s7/qshield" target="_blank" rel="noopener">GitHub ↗</a></div></header>
 <main>
 <section id="lab">
-<div class="head"><div><h1>Quantum error correction</h1><p>Introduce a fault, find it with two parity checks, then repair the logical qubit.</p></div><button id="reset">↻ &nbsp; Reset lab</button></div>
+<div class="head"><div><h1>Quantum error correction</h1><p>Introduce a fault, find it with two parity checks, then repair the logical qubit.</p></div>
+<div class="lab-actions">
+<button id="viewCircuit" aria-controls="diagram">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 6h22M1 18h6m10 0h6M12 6v7"/><circle cx="12" cy="6" r="2" fill="currentColor"/><rect x="7" y="13" width="10" height="10" rx="2"/><path d="M9 18h6m-3-3v6"/></svg>
+View circuit <span aria-hidden="true">↓</span></button>
+<button id="reset">↻ &nbsp; Reset lab</button></div></div>
 <div class="layout">
 <article class="display"><div class="top"><span><i></i> <b id="status">Encoded</b></span><span id="basis"></span></div>
 <div id="scene"></div>
@@ -21,7 +26,10 @@
 <button id="action" class="primary">Inject error →</button>
 </article></div>
 <div class="metrics" id="metrics"></div>
-<details><summary>Explore the quantum circuit</summary><div class="scroll" id="circuit"></div><p id="circuitNote"></p></details>
+<details id="diagram"><summary>Explore the quantum circuit</summary>
+<small id="panHint" hidden>Scroll sideways to follow the gates →</small>
+<div class="scroll" id="circuit" tabindex="0" role="region" aria-label="Quantum circuit diagram"></div>
+<p id="circuitNote"></p><button id="backToLab">↑ &nbsp; Back to simulator</button></details>
 </section>
 <section id="benchmark" hidden>
 <div class="head"><div><h1>Noise benchmarks</h1><p>When does protecting a qubit actually help?</p></div><button id="export">↓ &nbsp; Download CSV</button></div>
